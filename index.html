@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9dc">
+  <title>CNO / Operator Lab — AC-OPF Field Studio</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the study</a>
+  <header class="masthead">
+    <a class="identity" href="index.html" aria-label="CNO Operator Lab home">
+      <img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><b>CNO /</b><small>OPERATOR LAB</small></span>
+    </a>
+    <div class="masthead-note"><span class="status-dot" aria-hidden="true"></span> FIELD NOTES · AC-OPF SURROGATES</div>
+    <div class="masthead-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      <a class="source-link" href="code.html">Source desk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <nav class="chapter-rail" aria-label="Study chapters">
+    <span class="rail-label">CHAPTERS</span>
+    <a href="#question" aria-label="Chapter 01: The operator" class="rail-link is-current"><span>01</span><i>Operator</i></a>
+    <a href="#sampler" aria-label="Chapter 02: Resolution sampler" class="rail-link"><span>02</span><i>Sampler</i></a>
+    <a href="#criteria" aria-label="Chapter 03: Evaluation protocol" class="rail-link"><span>03</span><i>Criteria</i></a>
+    <a href="#models" aria-label="Chapter 04: Model cabinet" class="rail-link"><span>04</span><i>Models</i></a>
+    <a href="#assumptions" aria-label="Chapter 05: Assumptions" class="rail-link"><span>05</span><i>Limits</i></a>
+    <a href="#audit" aria-label="Chapter 06: Experiment audit" class="rail-link"><span>06</span><i>Audit</i></a>
+    <span class="rail-index">CNO—ACOPF / 01—06</span>
+  </nav>
+
+  <main id="main">
+    <section class="hero page-section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>01</span> OPERATOR FIELD STUDIO <span class="eyebrow-rule"></span> REV. 01</p>
+        <h1 id="hero-title">A Convolutional Neural-Operator Framework for AC Optimal Power Flow: Formulation, Analysis, and Evaluation</h1>
+        <p class="hero-deck">A careful look at learning the map from changing load fields to operating decisions—and at what convolution can, and cannot, promise.</p>
+        <div class="hero-bottom">
+          <a class="button button-dark" href="#question">Enter the study <span aria-hidden="true">↓</span></a>
+          <p class="schematic-note"><b>SCHEMATIC VISUALS</b><br>Every field, trace and instrument here is illustrative—not a solver output.</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustrative load-field and convolution-window artwork">
+        <img class="generated-art" src="assets/hero-fallback.svg" data-fallback="assets/hero-fallback.svg" alt="Warm paper field with cobalt sampled contours and layered convolution windows" fetchpriority="high">
+        <div class="art-stamp"><span>FIELD STUDY</span><b>02</b><small>LOAD → OPERATOR</small></div>
+        <div class="art-caption">SAMPLED FIELD / NOT TO SCALE</div>
+      </div>
+      <div class="hero-side-index" aria-hidden="true"><span>POWER SYSTEMS</span><span>·</span><span>LEARNING OPERATORS</span></div>
+    </section>
+
+    <section class="abstract-band page-section" aria-labelledby="abstract-title">
+      <div class="section-marker"><span>ABSTRACT</span><b>01—A</b></div>
+      <div class="abstract-copy">
+        <h2 id="abstract-title">The question is a map.</h2>
+        <p>This paper presents a convolutional neural-operator (CNO) framework for learning the solution mapping of alternating-current optimal power flow (AC-OPF) from load conditions to operating decisions. It formulates AC-OPF as a parameterized nonlinear program, discusses the regularity of its solution mapping under standard local sensitivity assumptions, and develops an evaluation framework covering approximation accuracy, resolution transfer, cross-size transfer, topology robustness, operating-regime robustness, physical feasibility, uncertainty calibration, and inference latency. A convolutional architecture with multi-scale filters is described and compared conceptually with fixed-frequency convolutional models and pointwise multilayer perceptrons. The analysis distinguishes properties that follow from the architecture from properties that require additional assumptions or empirical verification. In particular, discretization transfer is conditional on a consistent continuous-domain representation, while topology transfer and feasibility are not guaranteed by convolution alone. Numerical values and benchmark comparisons reported in the manuscript should be interpreted as author-reported results and require reproducible code, data, solver settings, and repeated trials for independent verification. The paper identifies mathematical and experimental questions needed to establish rigorous approximation and generalization guarantees for CNO-based AC-OPF surrogates.</p>
+      </div>
+      <div class="abstract-index" aria-hidden="true"><span>p(·)</span><span>↗</span><span>u*</span></div>
+    </section>
+
+    <section class="operator-section page-section" id="question" aria-labelledby="operator-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span>01</span> INPUT → MAP → OUTPUT</p>
+        <h2 id="operator-title">From load conditions<br>to operating decisions.</h2>
+        <p class="section-intro">AC-OPF can be viewed as a parameterized nonlinear program. The learning target is its solution mapping—not the optimization problem itself.</p>
+      </div>
+      <div class="operator-board">
+        <div class="operator-flow" role="img" aria-label="Schematic process: load conditions enter an operator, which maps to operating decisions">
+          <div class="flow-node flow-input">
+            <span class="node-label">01 / CONDITIONS</span>
+            <svg class="mini-field" viewBox="0 0 190 120" aria-hidden="true"><path d="M0 30 C30 18 48 74 76 52 S126 17 148 45 S174 75 190 52"/><path d="M0 52 C28 41 49 91 78 69 S125 39 149 66 S172 91 190 72"/><path d="M0 77 C30 68 47 105 80 84 S126 60 149 83 S171 108 190 91"/><circle cx="42" cy="52" r="4"/><circle cx="103" cy="48" r="4"/><circle cx="151" cy="66" r="4"/></svg>
+            <b>Load field</b><small>P, Q and bus conditions</small>
+          </div>
+          <div class="flow-arrow"><span>parameterized</span><b aria-hidden="true">→</b></div>
+          <div class="flow-node flow-operator">
+            <span class="node-label">02 / OPERATOR</span>
+            <div class="window-stack" aria-hidden="true"><i></i><i></i><i></i><b>𝒢θ</b></div>
+            <b>Learned map</b><small>multi-scale convolution</small>
+          </div>
+          <div class="flow-arrow"><span>candidate map</span><b aria-hidden="true">→</b></div>
+          <div class="flow-node flow-output">
+            <span class="node-label">03 / DECISIONS</span>
+            <svg class="output-traces" viewBox="0 0 190 120" aria-hidden="true"><path d="M8 93 H38 V77 H68 V54 H98 V65 H128 V38 H158 V27 H182"/><path class="coral-trace" d="M8 105 H38 V96 H68 V84 H98 V89 H128 V73 H158 V61 H182"/><circle cx="68" cy="54" r="4"/><circle cx="128" cy="38" r="4"/><circle cx="158" cy="27" r="4"/></svg>
+            <b>Operating point</b><small>Pg / Qg / Vm / Va</small>
+          </div>
+        </div>
+        <div class="operator-footnote">
+          <span class="note-tag">CODE DETAIL / INPUT SHAPE</span>
+          <p>The dataset generator writes <b>9 nodewise input features</b> per bus and outputs <b>Pg, Qg, Vm, Va</b>. However, <code>table_4_params</code> and <code>run_C8</code> instantiate models with <b>10 input features</b>. This source-level mismatch is an open reproducibility item to inspect; it is not silently corrected here.</p>
+          <a href="code.html#feature-audit">Read the code audit <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="detail-figure">
+        <img class="generated-art" src="assets/detail-fallback.svg" data-fallback="assets/detail-fallback.svg" alt="Schematic multi-scale convolution windows over a sampled signal field" loading="lazy">
+        <figcaption><span>FIG. 01 / KERNELS AT DIFFERENT SCALES</span><span>Illustration only · no inference shown</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="sampler-section page-section" id="sampler" aria-labelledby="sampler-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow"><span>02</span> RESOLUTION / KERNEL</p>
+        <h2 id="sampler-title">Change the sampling lens.</h2>
+        <p class="section-intro">Explore how the diagram changes with sampling density and window width. These controls redraw an illustration only; they do not run model inference.</p>
+      </div>
+      <div class="sampler-instrument">
+        <div class="sampler-controls" aria-label="Illustrative sampler controls">
+          <fieldset class="control-set">
+            <legend><span>01</span> RESOLUTION</legend>
+            <div class="segmented" role="group" aria-label="Illustrative resolution mode">
+              <button type="button" data-resolution="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" data-resolution="1" aria-pressed="true">1×</button>
+              <button type="button" data-resolution="2" aria-pressed="false">2×</button>
+            </div>
+            <p>Sampling density: <output id="resolution-readout" for="">1× / reference grid</output></p>
+          </fieldset>
+          <fieldset class="control-set">
+            <legend><span>02</span> WINDOW WIDTH</legend>
+            <div class="segmented" role="group" aria-label="Illustrative convolution window">
+              <button type="button" data-kernel="3" aria-pressed="true">3×3</button>
+              <button type="button" data-kernel="5" aria-pressed="false">5×5</button>
+              <button type="button" data-kernel="7" aria-pressed="false">7×7</button>
+            </div>
+            <p>Window: <output id="kernel-readout">3×3 / local neighborhood</output></p>
+          </fieldset>
+          <div class="instrument-caveat"><span aria-hidden="true">i</span><p>DIAGRAM MODE<br>Grid points and window overlays are schematic. No network is loaded, trained, benchmarked or queried in this browser.</p></div>
+        </div>
+        <div class="sampler-display">
+          <div class="display-topline"><span>FIELD / DEMONSTRATION</span><span id="display-scale">1× SAMPLE</span></div>
+          <div class="sample-visual" id="sample-visual" data-resolution="1" data-kernel="3">
+            <svg class="sample-grid" viewBox="0 0 600 360" role="img" aria-labelledby="sampler-svg-title sampler-svg-desc">
+              <title id="sampler-svg-title">Illustrative sampled field</title><desc id="sampler-svg-desc">Cobalt contour lines with sampled points and an adjustable outlined convolution window.</desc>
+              <defs><pattern id="gridPattern" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d5cebd" stroke-width="1"/></pattern><linearGradient id="fieldWash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e2dd"/><stop offset="1" stop-color="#f0d1bd"/></linearGradient></defs>
+              <rect x="0" y="0" width="600" height="360" fill="url(#fieldWash)" opacity=".58"/><rect class="grid-surface" x="12" y="12" width="576" height="336" fill="url(#gridPattern)"/>
+              <g class="contours"><path d="M20 250C100 220 90 105 184 128s91 106 163 78 91-116 228-101"/><path d="M16 282c83-27 101-135 189-113s90 101 151 75 95-111 236-93"/><path d="M12 218c88-32 88-126 177-103s102 110 170 82 82-112 225-101"/><path d="M30 315c94-29 106-118 194-97s89 95 154 69 101-96 195-80"/><path class="contour-coral" d="M60 160c55-35 95-39 139-13 45 28 70 63 124 45 57-19 83-61 151-48"/></g>
+              <g class="sample-points" aria-hidden="true"><circle cx="85" cy="206" r="5"/><circle cx="157" cy="153" r="5"/><circle cx="229" cy="174" r="5"/><circle cx="301" cy="216" r="5"/><circle cx="373" cy="178" r="5"/><circle cx="445" cy="125" r="5"/><circle cx="517" cy="149" r="5"/><circle cx="85" cy="278" r="5"/><circle cx="157" cy="225" r="5"/><circle cx="229" cy="246" r="5"/><circle cx="301" cy="288" r="5"/><circle cx="373" cy="250" r="5"/><circle cx="445" cy="197" r="5"/><circle cx="517" cy="221" r="5"/><circle cx="85" cy="134" r="5"/><circle cx="157" cy="81" r="5"/><circle cx="229" cy="102" r="5"/><circle cx="301" cy="144" r="5"/><circle cx="373" cy="106" r="5"/><circle cx="445" cy="53" r="5"/><circle cx="517" cy="77" r="5"/></g>
+              <g class="kernel-overlay" aria-hidden="true"><rect x="244" y="116" width="112" height="112" rx="1"/><path d="M244 153h112m-112 37h112M281 116v112m38-112v112"/><circle cx="300" cy="173" r="6"/></g>
+            </svg>
+            <div class="sample-legend"><span><i class="legend-dot"></i> samples</span><span><i class="legend-line"></i> field trace</span><span><i class="legend-window"></i> window</span></div>
+          </div>
+          <div class="display-bottomline"><span>FIG. 02 / RESOLUTION LENS</span><span>Illustrative only · not an inference result</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="criteria-section page-section" id="criteria" aria-labelledby="criteria-title">
+      <div class="section-heading criteria-heading">
+        <p class="eyebrow"><span>03</span> EVALUATION / EIGHT QUESTIONS</p>
+        <h2 id="criteria-title">A protocol, not a podium.</h2>
+        <p class="section-intro">Eight criteria organize the proposed evaluation. The source describes measures and table routines; it supplies no results here.</p>
+      </div>
+      <div class="criteria-layout">
+        <div class="criteria-list" role="tablist" aria-label="Eight evaluation criteria">
+          <button class="criterion-tab is-active" id="tab-c1" role="tab" aria-selected="true" aria-controls="criterion-panel" tabindex="0" data-criterion="c1"><span>C1</span><b>Approximation accuracy</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c2" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c2"><span>C2</span><b>Resolution transfer</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c3" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c3"><span>C3</span><b>Cross-size transfer</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c4" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c4"><span>C4</span><b>Topology robustness</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c5" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c5"><span>C5</span><b>Operating-regime robustness</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c6" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c6"><span>C6</span><b>Physical feasibility</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c7" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c7"><span>C7</span><b>Uncertainty calibration</b><i>↗</i></button>
+          <button class="criterion-tab" id="tab-c8" role="tab" aria-selected="false" aria-controls="criterion-panel" tabindex="-1" data-criterion="c8"><span>C8</span><b>Inference latency</b><i>↗</i></button>
+        </div>
+        <article class="criterion-panel" id="criterion-panel" role="tabpanel" aria-labelledby="tab-c1" tabindex="0">
+          <div class="panel-overline"><span id="criterion-number">C1 / ACCURACY</span><span>FIELD NOTE <b>01</b></span></div>
+          <h3 id="criterion-name">How close is the predicted operating point?</h3>
+          <p class="criterion-question" id="criterion-question">Compare predicted and reference solution vectors on held-out examples. Are approximation errors reported across model families, widths and random seeds?</p>
+          <dl class="criterion-meta"><div><dt>CODE / OUTPUT</dt><dd id="criterion-code">run_C1_C2 · tables 07–08 · relative error and fitted width exponent</dd></div><div><dt>READ WITH CARE</dt><dd id="criterion-caveat">Quick profile has only two seeds and small case14 data; the script is a proposed workflow, not evidence that any model meets an accuracy target.</dd></div></dl>
+          <a class="panel-source" href="code.html">Open source notes <span aria-hidden="true">↗</span></a>
+          <div class="panel-index" aria-hidden="true">OP / <span id="criterion-count">01</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="models-section page-section" id="models" aria-labelledby="models-title">
+      <div class="section-heading model-heading">
+        <p class="eyebrow"><span>04</span> MODEL CABINET / 11 BUILDS</p>
+        <h2 id="models-title">Different inductive biases.<br>Same unanswered questions.</h2>
+        <p class="section-intro">Choose a card to inspect the architectures declared in the attached program. Widths shown are the model-zoo defaults, not comparative performance.</p>
+      </div>
+      <div class="model-cabinet">
+        <div class="model-cards" role="tablist" aria-label="Model explorer">
+          <button class="model-card is-selected" id="model-mlp" role="tab" aria-selected="true" aria-controls="model-panel" tabindex="0" data-model="MLP"><span class="model-code">01 / POINT</span><b>MLP</b><small>width 64</small></button>
+          <button class="model-card" id="model-pinn" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="PINN"><span class="model-code">02 / POINT + PENALTY</span><b>PINN</b><small>width 64</small></button>
+          <button class="model-card" id="model-resnet1d" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="ResNet1D"><span class="model-code">03 / RESIDUAL</span><b>ResNet1D</b><small>width 64</small></button>
+          <button class="model-card" id="model-unet" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="U-Net"><span class="model-code">04 / ENCODER—DECODER</span><b>U-Net</b><small>width 32</small></button>
+          <button class="model-card" id="model-fno" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="FNO"><span class="model-code">05 / SPECTRAL</span><b>FNO</b><small>width 32</small></button>
+          <button class="model-card" id="model-deeponet" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="DeepONet"><span class="model-code">06 / BRANCH + TRUNK</span><b>DeepONet</b><small>width 32</small></button>
+          <button class="model-card" id="model-transformer1d" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="Transformer1D"><span class="model-code">07 / ATTENTION</span><b>Transformer1D</b><small>width 32</small></button>
+          <button class="model-card" id="model-cnofx" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="CNO-fx"><span class="model-code">08 / FIXED FILTER</span><b>CNO-fx</b><small>width 32</small></button>
+          <button class="model-card" id="model-cnoms" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="CNO-ms"><span class="model-code">09 / MULTI-SCALE</span><b>CNO-ms</b><small>width 32</small></button>
+          <button class="model-card" id="model-gnn" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="GNN"><span class="model-code">10 / GRAPH</span><b>GNN</b><small>width 64</small></button>
+          <button class="model-card" id="model-gno" role="tab" aria-selected="false" aria-controls="model-panel" tabindex="-1" data-model="GNO"><span class="model-code">11 / GRAPH OPERATOR</span><b>GNO</b><small>width 64</small></button>
+        </div>
+        <article class="model-detail" id="model-panel" role="tabpanel" aria-labelledby="model-mlp" tabindex="0">
+          <div class="detail-rule"><span>ARCHITECTURE NOTE</span><span>11 / 11 MODELS</span></div>
+          <div class="model-detail-body"><div><p class="model-type" id="model-family">POINTWISE BASELINE</p><h3 id="model-name">MLP</h3><p id="model-description">Six fully connected hidden layers with GELU activations map each bus feature vector to four outputs. The declared default width is 64.</p></div>
+            <div class="model-spec"><span>DECLARED WIDTH</span><b id="model-width">64</b><span>CODE ENTRY</span><code id="model-source">MLP</code></div></div>
+          <p class="model-disclaimer">Descriptions reflect the source definitions, not validated suitability or performance on AC-OPF. The browser explorer is static documentation only.</p>
+        </article>
+      </div>
+      <p class="width-sweep"><span>SEPARATE WIDTH SWEEP</span> The quick configuration lists <code>widths_scale: [64, 128]</code> for the scale experiment. This is distinct from the per-model defaults above.</p>
+    </section>
+
+    <section class="assumptions-section page-section" id="assumptions" aria-labelledby="assumptions-title">
+      <div class="assumption-side"><p class="eyebrow"><span>05</span> CONDITIONS / NOT GUARANTEES</p><span class="assumption-glyph" aria-hidden="true">∴</span></div>
+      <div class="assumption-main"><h2 id="assumptions-title">A convolution is not a certificate.</h2>
+        <div class="assumption-list">
+          <article><span>A</span><div><h3>Local smoothness is conditional.</h3><p>Differentiability or higher regularity of the solution map needs standard local sensitivity assumptions, such as a regular local solution structure and a fixed active set. It is not a global AC-OPF guarantee.</p></div></article>
+          <article><span>B</span><div><h3>Resolution transfer needs a common field.</h3><p>Discretization transfer depends on a consistent continuous-domain representation and compatible sampling. Changing array length alone does not establish a resolution-independent operator.</p></div></article>
+          <article><span>C</span><div><h3>Topology and feasibility need more.</h3><p>Convolution alone guarantees neither topology transfer nor physically feasible predictions. Graph structure, changing connectivity and the nonlinear operating constraints require their own treatment and evidence.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="audit-section page-section" id="audit" aria-labelledby="audit-title">
+      <div class="section-heading audit-heading"><p class="eyebrow"><span>06</span> REPRODUCIBILITY / SOURCE AUDIT</p><h2 id="audit-title">What the program proposes.</h2><p class="section-intro">An all-in-one PGLib-OPF/PYPOWER workflow, unlike a synthetic-only data script: it can download PGLib cases and calls PYPOWER <code>runopf</code> to generate data labels.</p></div>
+      <div class="audit-grid">
+        <article class="config-card"><div class="card-label"><span>QUICK PROFILE</span><b>CONFIG / 00</b></div><h3>A small first pass.</h3><dl class="config-list"><div><dt>Cases</dt><dd>case14 main; case14 + case118 scale</dd></div><div><dt>Scenarios</dt><dd>40 nominal · 30 stressed · 20 near-limit</dd></div><div><dt>Widths / seeds</dt><dd>64 / 128 · seeds 0 / 1</dd></div><div><dt>Training</dt><dd>40 epochs · batch 32 · patience 12</dd></div><div><dt>Latency</dt><dd>5 warm-up · 30 repeats</dd></div><div><dt>Labels</dt><dd>PGLib cases + PYPOWER <code>runopf</code></dd></div></dl><p class="config-footnote">These are configuration defaults, not completed experiments. Dependency installation and optional case download are code paths, not actions performed by this microsite.</p></article>
+        <article class="audit-card"><div class="card-label"><span>CODE / ITEMS TO VERIFY</span><b>READ-ONLY REVIEW</b></div><h3>Audit before interpreting.</h3><ul class="audit-points"><li><b>Feature dimensionality:</b> generated <code>X</code> stacks 9 nodewise inputs; <code>table_4_params</code> and <code>run_C8</code> build 10-input models.</li><li><b>Table 20:</b> descriptive ablation rows only; no ablation experiments are run.</li><li><b>Table 21:</b> emits an “n/a (see table_07 raw)” significance note rather than a test.</li><li><b>Table 22:</b> writes a header-only failure table; no failure rows are computed.</li><li><b>Evaluation scope:</b> code paths and measure families need inspection; their labels do not establish a reproducible benchmark.</li></ul><a class="button button-outline" href="code.html#feature-audit">Open line-numbered source <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="contribution-note"><span class="note-tag">CONTRIBUTIONS / AS STATED</span><p>The contributions are fourfold. First, we formulate AC-OPF as a parameterized solution-operator learning problem. Second, we discuss conditions under which the local solution mapping is differentiable or smoother within a region of fixed active set. Third, we specify an eight-part evaluation protocol for CNO-based surrogates. Fourth, we identify open questions concerning approximation rates, topology-aware representations, and certified feasibility. The proposed framework is intended to support subsequent theorem development and reproducible numerical evaluation; it does not claim universal guarantees for all AC-OPF instances or all CNO architectures.</p></div>
+      <div class="no-results-stamp"><span aria-hidden="true">∅</span><div><b>NO RESULTS OR TABLES SUPPLIED</b><small>No scores, benchmark rankings or solver outputs are presented here. The source program has not been run.</small></div><span class="stamp-edge">NOT EXECUTED</span></div>
+    </section>
+
+    <footer class="site-footer">
+      <a class="identity footer-identity" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span><b>CNO /</b><small>OPERATOR LAB</small></span></a>
+      <p>FIELD STUDIO / AC-OPF<br>Illustrative documentation · no browser-side solver</p>
+      <a href="code.html">Inspect the source <span aria-hidden="true">↗</span></a>
+      <span class="footer-id">END OF FIELD NOTES · 06</span>
+    </footer>
+  </main>
+</body>
+</html>

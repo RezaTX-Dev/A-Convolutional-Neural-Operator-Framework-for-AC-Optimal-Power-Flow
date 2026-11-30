@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9dc">
+  <title>Source Desk — CNO / Operator Lab</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="code-viewer.js" defer></script>
+</head>
+<body class="code-page">
+  <a class="skip-link" href="#source">Skip to source viewer</a>
+  <header class="masthead">
+    <a class="identity" href="index.html" aria-label="CNO Operator Lab home">
+      <img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><b>CNO /</b><small>OPERATOR LAB</small></span>
+    </a>
+    <div class="masthead-note"><span class="status-dot" aria-hidden="true"></span> SOURCE DESK · STATIC REVIEW</div>
+    <div class="masthead-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      <a class="source-link" href="index.html">Back to field study <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <nav class="chapter-rail" aria-label="Source page chapters">
+    <span class="rail-label">SOURCE</span>
+    <a href="#source-summary" class="rail-link is-current"><span>01</span><i>Summary</i></a>
+    <a href="#feature-audit" class="rail-link"><span>02</span><i>Mismatch</i></a>
+    <a href="#source" class="rail-link"><span>03</span><i>Viewer</i></a>
+    <span class="rail-index">CODE / REVIEW ONLY</span>
+  </nav>
+  <main id="main" class="code-main">
+    <section class="code-intro page-section" id="source-summary">
+      <p class="eyebrow"><span>01</span> SOURCE DESK <span class="eyebrow-rule"></span> READ-ONLY REVIEW</p>
+      <h1>One program.<br>Many assumptions.</h1>
+      <div class="source-toolbar">
+        <div class="file-identity"><span class="file-mark" aria-hidden="true">Py</span><span><b>code.py</b><small id="source-stats">Loading source…</small></span></div>
+        <div class="source-actions"><button type="button" class="source-button" id="copy-source" disabled>Copy source</button><a class="source-button" href="code.py" download="code.py">Download code.py</a></div>
+      </div>
+      <p id="source-status" class="source-status" role="status" aria-live="polite">Loading the bundled source file…</p>
+    </section>
+
+    <section class="feature-audit page-section" id="feature-audit" aria-labelledby="feature-audit-title">
+      <div class="audit-index"><span>02</span><small>REPRODUCIBILITY ITEM</small></div>
+      <div><p class="eyebrow">INPUT SHAPE / VERIFY BEFORE REPRODUCTION</p><h2 id="feature-audit-title">Nine features in the data.<br>Ten expected by two helpers.</h2><p>The dataset generator stacks 9 per-bus values into <code>X</code> and labels four outputs: <code>Pg, Qg, Vm, Va</code>. In contrast, <code>table_4_params</code> and <code>run_C8</code> explicitly instantiate models with <code>n_features=10</code>; the C8 latency input is also shaped with 10 features. The discrepancy should be inspected before attempting a run. This site preserves the supplied source byte-for-byte and does not silently repair it.</p><a class="jump-source" href="#source-line-224">Jump to the 9-feature dataset construction <span aria-hidden="true">↓</span></a><a class="jump-source" href="#source-line-537">Jump to table_4_params input width <span aria-hidden="true">↓</span></a><a class="jump-source" href="#source-line-926">Jump to run_C8 input width <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="source-section page-section" id="source" aria-labelledby="source-heading">
+      <div class="source-section-heading"><div><p class="eyebrow"><span>03</span> PYTHON SOURCE / TEXT ONLY</p><h2 id="source-heading">Bundled original file.</h2></div><p>Rendered through DOM <code>textContent</code>. The viewer does not interpret Python or HTML from the file.</p></div>
+      <div class="code-frame" aria-label="Line-numbered code viewer">
+        <div class="code-frame-head"><span>code.py</span><span id="viewer-lines">— LINES</span><span>UTF-8 / READ ONLY</span></div>
+        <div class="code-scroll" id="code-scroll" tabindex="0" aria-label="Scrollable Python source">
+          <div class="source-table" id="source-table" aria-label="Python code with line numbers"></div>
+          <p class="source-load-error" id="source-error" hidden>Could not load code.py in this context. Use the Download code.py link above or serve this directory over HTTP.</p>
+        </div>
+      </div>
+      <p class="viewer-footnote">Long lines scroll horizontally; line anchors in the audit jump to the corresponding source line. No syntax coloring is used so the file remains a plain-text view.</p>
+    </section>
+
+    <section class="table-status page-section" aria-labelledby="tables-title">
+      <p class="eyebrow"><span>04</span> TABLE MAP / LIMITATIONS</p><h2 id="tables-title">Output coverage is not evidence.</h2>
+      <div class="table-status-grid">
+        <article><span>20</span><div><b>Descriptive-only ablation</b><p>Writes variant labels and descriptions; no ablation runs are performed.</p></div></article>
+        <article><span>21</span><div><b>Significance note</b><p>Writes an “n/a (see table_07 raw)” note; no significance test is implemented.</p></div></article>
+        <article><span>22</span><div><b>Empty-header stub</b><p>Creates a header-only failure table with no rows.</p></div></article>
+        <article><span>01—24</span><div><b>Orchestration only</b><p>The program organizes outputs for tables 1–24, but this microsite contains no generated tables, values or benchmark comparisons.</p></div></article>
+      </div>
+      <div class="model-width-note"><b>Model zoo / declared widths</b><p>Eleven implementations are listed: MLP 64, PINN 64, ResNet1D 64, U-Net 32, FNO 32, DeepONet 32, Transformer1D 32, CNO-fx 32, CNO-ms 32, GNN 64 and GNO 64. The configuration also specifies a separate width sweep of 64 / 128 for selected scale experiments.</p></div>
+    </section>
+    <footer class="site-footer">
+      <a class="identity footer-identity" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span><b>CNO /</b><small>OPERATOR LAB</small></span></a>
+      <p>FIELD STUDIO / AC-OPF<br>Static source review · not executed</p>
+      <a href="index.html">Return to the study <span aria-hidden="true">↗</span></a>
+      <span class="footer-id">END OF SOURCE DESK</span>
+    </footer>
+  </main>
+</body>
+</html>
